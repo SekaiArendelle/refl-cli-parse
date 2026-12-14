@@ -14,3 +14,14 @@ foreach(source IN LISTS tests)
     target_compile_options(test_${name} PRIVATE -Wall -Wextra -Werror=switch -fno-exceptions -UNDEBUG)
     add_test(NAME ${name} COMMAND test_${name})
 endforeach()
+
+function(reject case diagnostic)
+    add_test(NAME reject_${case} COMMAND "${CMAKE_CXX_COMPILER}"
+        -std=c++26 -freflection -fno-exceptions -fsyntax-only
+        "-I${CMAKE_CURRENT_SOURCE_DIR}/../include"
+        "${CMAKE_CURRENT_SOURCE_DIR}/compile_fail/${case}.cc")
+    set_tests_properties(reject_${case} PROPERTIES PASS_REGULAR_EXPRESSION "${diagnostic}")
+endfunction()
+reject(duplicate "conflicting CLI options")
+reject(unsupported "unsupported CLI option type")
+reject(commands "conflicting subcommands")

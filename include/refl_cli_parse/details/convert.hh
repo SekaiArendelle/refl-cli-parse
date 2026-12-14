@@ -90,7 +90,7 @@ bool convert(std::string_view text, T& out) {
         }
         out = std::move(values);
     } else {
-        return false;
+        static_assert(false, "unsupported CLI option type");
     }
     return true;
 }
