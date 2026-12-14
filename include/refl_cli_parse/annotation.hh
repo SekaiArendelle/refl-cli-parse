@@ -23,7 +23,5 @@ struct name : details::annotation_text { using annotation_text::annotation_text;
 struct alias : details::annotation_text { using annotation_text::annotation_text; };
 struct description : details::annotation_text { using annotation_text::annotation_text; };
 struct short_name { char value; };
-struct optional {};
-struct required {};
 
 } // namespace refl_cli_parse

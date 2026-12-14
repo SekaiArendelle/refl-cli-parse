@@ -16,7 +16,7 @@ struct [[=cli::name{"subcmd1"}]] SubCmd1 {
 
 struct [[=cli::name{"subcmd2"}]] SubCmd2 {
     std::optional<int> jobs;
-    [[=cli::optional{}]] bool verbose = false;
+    bool verbose{};
 };
 
 struct CliArg {

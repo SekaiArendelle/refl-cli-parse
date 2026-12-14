@@ -13,7 +13,6 @@ struct schema_entry {
     std::string_view name;
     std::array<std::string_view, N> aliases{};
     char short_name{};
-    std::optional<bool> required{};
     std::string_view description{};
 
     constexpr bool matches(std::string_view bare) const {
@@ -59,11 +58,8 @@ template<std::meta::info M>
 consteval auto make_spec() {
     constexpr auto label = single_annotation<M, name>();
     constexpr auto letter = single_annotation<M, short_name>();
-    constexpr auto opt = single_annotation<M, optional>();
-    constexpr auto req = single_annotation<M, required>();
     constexpr auto help = single_annotation<M, description>();
-    static_assert(!opt || !req, "optional and required conflict");
-    static_assert(!std::meta::is_type(M) || !(letter || opt || req || help),
+    static_assert(!std::meta::is_type(M) || !(letter || help),
                   "command types only support name and alias");
     static_assert(!letter || valid_cli_name({&letter->value, 1}), "invalid short name");
 
@@ -88,7 +84,6 @@ consteval auto make_spec() {
     }(), "invalid or duplicate CLI alias");
     schema_entry<result_names.size()> result{primary, result_names};
     if (letter) result.short_name = letter->value;
-    if (opt || req) result.required = req.has_value();
     if (help) result.description = help->view();
     return result;
 }

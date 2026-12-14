@@ -119,7 +119,7 @@ result<Root> parse_scope(Root& root, T& object, arguments args) {
     template for (constexpr auto m : members<T>) {
         using F = field_type<m>;
         if constexpr (!commands<F>) {
-            constexpr bool needed = spec<m>.required.value_or(!is_optional<F> && !std::is_same_v<F, bool>);
+            constexpr bool needed = !is_optional<F> && !std::meta::has_default_member_initializer(m);
             if (needed && !seen[index]) return MissingOption{spec<m>.name};
         }
         ++index;
