@@ -11,4 +11,5 @@ target_compile_options(refl_cli_parse INTERFACE $<$<COMPILE_LANGUAGE:CXX>:-frefl
 if(PROJECT_IS_TOP_LEVEL)
     enable_testing()
     add_subdirectory(tests)
+    add_subdirectory(examples)
 endif()
