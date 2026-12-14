@@ -4,11 +4,18 @@ channels = ["conda-forge"]
 platforms = ["win-64", "linux-64"]
 
 [dependencies]
+gxx = ">=16,<17"
 cmake = ">=4.2"
 ninja = ">=1.12"
 
+[target.win-64.activation.env]
+REFL_CLI_GXX = "%CONDA_PREFIX%/Library/bin/g++.exe"
+
+[target.linux-64.activation.env]
+REFL_CLI_GXX = "$CONDA_PREFIX/bin/g++"
+
 [tasks]
-configure = "cmake -S . -B build-pixi -G Ninja -DCMAKE_CXX_COMPILER=g++ -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+configure = "cmake -S . -B build-pixi -G Ninja -DCMAKE_CXX_COMPILER=\"$REFL_CLI_GXX\" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
 compile-commands = { cmd = "cmake -E copy_if_different build-pixi/compile_commands.json compile_commands.json", depends-on = ["configure"] }
 build = { cmd = "cmake --build build-pixi", depends-on = ["configure"] }
 test = { cmd = "ctest --test-dir build-pixi --output-on-failure", depends-on = ["build"] }

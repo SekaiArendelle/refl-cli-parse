@@ -4,7 +4,7 @@ Header-only C++26 command-line parsing from aggregate declarations.
 
 ## Build and run
 
-Put a reflection-capable `g++` on PATH. Tested on Windows with MinGW GCC 16.2. Pixi supplies CMake and Ninja. Configuration checks `<meta>`, annotations and splices.
+Pixi supplies G++ 16, CMake and Ninja. Tested on Windows with MinGW GCC 16.2. Configuration checks `<meta>`, annotations and splices.
 
 ```sh
 pixi run test
